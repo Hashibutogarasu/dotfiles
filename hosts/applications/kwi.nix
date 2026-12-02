@@ -55,6 +55,11 @@ let
         "-DBUILD_KPART=OFF"
       ];
 
+      postInstall = ''
+        sed -i -E 's|^(Exec=\S+)|\1 --workdir .|' \
+          $out/share/applications/org.kde.kwi.desktop
+      '';
+
       meta = {
         description = "Modern and fast terminal for KDE Plasma";
         homepage = "https://github.com/KDE/kwi";

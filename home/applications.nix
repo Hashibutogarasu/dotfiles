@@ -17,6 +17,9 @@
     yt-dlp
     rpi-imager
     cf
+    scrcpy
+    apksigner
+    unrar-free
   ];
 
   programs.firefox.enable = true;

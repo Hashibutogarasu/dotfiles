@@ -8,7 +8,7 @@
     android-tools
     rustup
     cmake
-    fvm
+    bun
   ];
 
   home.activation.rustupInit = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
