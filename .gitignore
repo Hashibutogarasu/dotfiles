@@ -6,3 +6,4 @@
 target/
 /config/1Password.json
 /config/ssh.json
+/config/warp.json

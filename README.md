@@ -13,6 +13,7 @@ dotfiles/
 │   ├── fonts.nix      # Noto CJK and friends
 │   ├── apps.nix       # steam / OBS / coolercontrol / git / nh
 │   ├── services.nix   # openssh / fprintd / flatpak / pipewire / CUPS
+│   ├── warp.nix       # Cloudflare One Client (WARP) + trusted CloudflareWARP interface
 │   ├── dev.nix        # openjdk / gcc
 │   └── nix-ld.nix     # shared libraries for prebuilt binaries (nix-ld)
 └── home/              # Home Manager configuration
@@ -79,6 +80,10 @@ which `~/.ssh/config` includes. Each host takes `hostname`, `user`, `port`,
 `identityFile`, `identitiesOnly`, `identityAgent` and `proxyCommand`; any other key is
 an error. A switch fails if the file is missing. To use a key stored in 1Password, add
 its public key to `config/1Password.json` so it is loaded into gpg-agent on every switch.
+
+`config/warp.json` holds the Cloudflare One team name (`organization`). Copy
+`config/warp.example.json` to `config/warp.json` and edit it. On every start of
+`cloudflare-warp.service`, `/var/lib/cloudflare-warp/mdm.xml` is generated from it.
 
 Every rebuild/switch runs GitParser, which regenerates `~/.config/git/local.conf`
 and `local.d/*`. Every `core.sshCommand` passes `-F` with an SSH config in the

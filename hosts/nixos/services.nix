@@ -25,6 +25,11 @@
     };
   };
 
+  networking.firewall.allowedTCPPorts = [
+    25570
+    25566
+  ];
+
   services.fprintd = {
     enable = true;
     package = pkgs.fprintd-tod;
@@ -45,6 +50,14 @@
   ];
   environment.variables.PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
   services.flatpak.enable = true;
+  systemd.tmpfiles.settings."flatpak-global-overrides"."/var/lib/flatpak/overrides/global"."L+".argument =
+    "${pkgs.writeText "flatpak-global-overrides" ''
+      [Environment]
+      __NV_PRIME_RENDER_OFFLOAD=1
+      __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+      __GLX_VENDOR_LIBRARY_NAME=nvidia
+      __VK_LAYER_NV_optimus=NVIDIA_only
+    ''}";
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
