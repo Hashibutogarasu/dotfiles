@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  hostGraphics = import /etc/nixos/graphicboard.nix { inherit config pkgs; };
+in
 {
   hardware.graphics.enable = true;
 
@@ -22,8 +25,7 @@
     nvidiaPersistenced = true;
     prime = {
       offload.enable = true;
-      intelBusId = "PCI:0@0:2:0";
-      nvidiaBusId = "PCI:1@0:0:0";
+      inherit (hostGraphics.hardware.nvidia.prime) intelBusId nvidiaBusId;
     };
   };
 
