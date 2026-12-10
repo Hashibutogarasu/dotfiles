@@ -18,9 +18,17 @@
 
   programs.home-manager.enable = true;
 
-  programs.bash = {
+  programs.zsh = {
     enable = true;
-    initExtra = ''
+    shellAliases = {
+      ls = "ls --color=auto";
+      grep = "grep --color=auto";
+      egrep = "grep -E --color=auto";
+      fgrep = "grep -F --color=auto";
+      diff = "diff --color=auto";
+      ip = "ip -color=auto";
+    };
+    initContent = ''
       export PATH="$HOME/.local/bin:$PATH"
 
       export PNPM_HOME="$HOME/.local/share/pnpm"
@@ -31,13 +39,19 @@
 
       export NVM_DIR="$HOME/.nvm"
       [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-      [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+      autoload -Uz vcs_info
+      precmd() { vcs_info }
+      setopt prompt_subst
+      zstyle ':vcs_info:git:*' formats ' (%b)'
+      zstyle ':vcs_info:git:*' actionformats ' (%b|%a)'
+      PROMPT='%B%F{green}%n@%m%f%b %B%F{blue}%~%f%b%F{yellow}''${vcs_info_msg_0_}%f %# '
     '';
   };
 
   programs.direnv = {
     enable = true;
-    enableBashIntegration = true;
+    enableZshIntegration = true;
     nix-direnv.enable = true;
   };
 }
