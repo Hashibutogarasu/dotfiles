@@ -2,12 +2,12 @@
   description = "NixOS and Home Manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/295f61acff826eaff102259e13a929d6d35bea12";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixvim.url = "github:nix-community/nixvim";
+    nixvim.url = "github:nix-community/nixvim/7d41d2cb455a3f1426e36339832b032731ef7d8b";
     kwi = {
       url = "github:KDE/kwi";
       flake = false;

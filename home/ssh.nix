@@ -13,7 +13,9 @@ let
       identityFile: "IdentityFile",
       identitiesOnly: "IdentitiesOnly",
       identityAgent: "IdentityAgent",
-      proxyCommand: "ProxyCommand"
+      proxyCommand: "ProxyCommand",
+      proxyJump: "ProxyJump",
+      hostKeyAlias: "HostKeyAlias"
     };
     def render: if type == "boolean" then (if . then "yes" else "no" end) else tostring end;
     .hosts | to_entries[] |

@@ -10,6 +10,7 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.tmp.cleanOnBoot = true;
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -27,8 +28,11 @@
     LC_TIME = "ja_JP.UTF-8";
   };
 
+  programs.zsh.enable = true;
+
   users.users.${users.crow.name} = {
     isNormalUser = true;
+    shell = pkgs.zsh;
     description = users.crow.description;
     extraGroups = [
       "networkmanager"

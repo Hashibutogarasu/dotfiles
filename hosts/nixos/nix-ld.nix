@@ -63,7 +63,6 @@
     xcbutilwm
 
     glib
-    gtk2
     gtk3
     gdk-pixbuf
     pango
