@@ -14,7 +14,6 @@
     google-chrome
     unityhub
     vscode
-    yt-dlp
     rpi-imager
     cf
     scrcpy

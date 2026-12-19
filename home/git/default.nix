@@ -49,6 +49,6 @@ in
   };
 
   home.activation.gitLocalConfig = lib.hm.dag.entryAfter [ "writeBoundary" "rustupInit" ] ''
-    ${gitParser}/bin/GitParser git ${lib.escapeShellArgs [ jsonPath localConfig localDir "${sshConfig}" ]}
+    PATH="${config.programs.git.package}/bin:$PATH" ${gitParser}/bin/GitParser git ${lib.escapeShellArgs [ jsonPath localConfig localDir "${sshConfig}" ]}
   '';
 }

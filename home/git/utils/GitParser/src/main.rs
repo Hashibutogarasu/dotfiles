@@ -5,6 +5,7 @@ use GitConfig::GitInput;
 use std::{
     env, fs,
     path::{Path, PathBuf},
+    process::Command as Process,
 };
 
 #[derive(Parser)]
@@ -43,6 +44,18 @@ fn clear_local_dir(local_dir: &Path) -> std::io::Result<()> {
         .try_for_each(fs::remove_file)
 }
 
+fn advice_keys() -> Result<Vec<String>, Box<dyn std::error::Error>> {
+    let output = Process::new("git").args(["help", "--config"]).output()?;
+    if !output.status.success() {
+        return Err(format!("git help --config exited with {}", output.status).into());
+    }
+    Ok(String::from_utf8(output.stdout)?
+        .lines()
+        .filter_map(|line| line.strip_prefix("advice."))
+        .map(str::to_owned)
+        .collect())
+}
+
 fn run(
     json_path: &Path,
     main_path: &Path,
@@ -51,7 +64,8 @@ fn run(
 ) -> Result<(), Box<dyn std::error::Error>> {
     let home = env::var("HOME")?;
     let input = load(json_path)?;
-    let rendered = GitConfig::render(&input, &home, local_dir, ssh_config)?;
+    let advice_keys = advice_keys()?;
+    let rendered = GitConfig::render(&input, &home, local_dir, ssh_config, &advice_keys)?;
 
     if let Some(parent) = main_path.parent() {
         fs::create_dir_all(parent)?;

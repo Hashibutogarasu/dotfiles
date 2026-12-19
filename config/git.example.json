@@ -18,6 +18,9 @@
       "sshCommandArgs": ["-o", "ServerAliveInterval=60"]
     }
   },
+  "advanced": {
+    "disableAllAdvice": true
+  },
   "directories": [
     {
       "path": "~/sources/example",
