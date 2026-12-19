@@ -14,6 +14,7 @@
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  networking.firewall.allowedTCPPorts = [ 3000 ];
 
   i18n.defaultLocale = "ja_JP.UTF-8";
   i18n.extraLocaleSettings = {

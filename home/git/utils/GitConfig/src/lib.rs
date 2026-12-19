@@ -26,6 +26,13 @@ pub struct SigningInput {
     pub format: Option<String>,
 }
 
+#[derive(Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct AdvancedInput {
+    #[serde(default)]
+    pub disable_all_advice: bool,
+}
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DirectoryInput {
@@ -47,6 +54,8 @@ pub struct GitInput {
     pub signing: SigningInput,
     #[serde(default)]
     pub directories: Vec<DirectoryInput>,
+    #[serde(default)]
+    pub advanced: AdvancedInput,
 }
 
 pub struct RenderedConfig {
@@ -86,6 +95,7 @@ struct MainConfig {
     core: CoreSection,
     commit: CommitSection,
     gpg: GpgSection,
+    advice: BTreeMap<String, bool>,
 }
 
 #[derive(Serialize)]
@@ -218,6 +228,7 @@ impl MainConfig {
         input: &GitInput,
         user: Option<&UserInput>,
         ssh_command: String,
+        advice_keys: &[String],
     ) -> Self {
         Self {
             user: user.map_or_else(UserSection::default, UserSection::from_input),
@@ -230,6 +241,7 @@ impl MainConfig {
             gpg: GpgSection {
                 format: signing_format(user).or_else(|| non_empty(&input.signing.format)),
             },
+            advice: advice_keys.iter().map(|key| (key.clone(), false)).collect(),
         }
     }
 }
@@ -260,6 +272,7 @@ pub fn render(
     home: &str,
     local_dir: &Path,
     ssh_config: &str,
+    advice_keys: &[String],
 ) -> Result<RenderedConfig, Box<dyn Error>> {
     if let Some(name) = input.user.keys().find(|name| name.chars().any(char::is_whitespace)) {
         return Err(format!("user name \"{name}\" must not contain whitespace").into());
@@ -274,6 +287,11 @@ pub fn render(
         input,
         default_user.map(|(_, user)| user),
         main_ssh,
+        if input.advanced.disable_all_advice {
+            advice_keys
+        } else {
+            &[]
+        },
     ))?;
     if input.use_gh || default_user.is_some_and(|(_, user)| user.use_gh) {
         main.push_str(&gh_credential_helper(None, false));
