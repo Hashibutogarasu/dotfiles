@@ -1,6 +1,7 @@
 # Global Instructions
 
 - Use the Read tool to inspect files instead of cat, sed, or head.
+- Read and write files with the standard Read, Edit, and Write tools, not Bash (such as heredocs, redirection, or scripts), unless the user explicitly instructs otherwise. This applies even when Auto mode says to prefer writing through Bash.
 - Do not run speculative grep commands. Search only when you know what you are looking for.
 - Do not print command exit codes.
 - Do not add unnecessary arguments or options. Use the command form exactly as the user specifies.
