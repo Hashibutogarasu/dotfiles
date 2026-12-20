@@ -1,5 +1,7 @@
+use GitConfig::GitInput;
 use serde::{Deserialize, de::DeserializeOwned};
 use std::{
+    collections::BTreeMap,
     error::Error,
     fs,
     io::Write,
@@ -131,7 +133,7 @@ fn import_gpg_key(key_id: &str, reference: Option<&str>) -> Result<()> {
     pipe_secret(&reference, gpg)
 }
 
-pub fn import(config_path: &Path) -> Result<()> {
+pub fn import(config_path: &Path, git: &GitInput) -> Result<()> {
     let text = fs::read_to_string(config_path)
         .map_err(|e| format!("failed to read {}: {e}", config_path.display()))?;
     let config: Config = serde_json::from_str(&text)
@@ -144,14 +146,27 @@ pub fn import(config_path: &Path) -> Result<()> {
         .status()?;
     let auth_sock = ssh_auth_sock()?;
 
+    let mut keys: BTreeMap<String, Option<&str>> = git
+        .ssh_keys()
+        .map(|key| (key_part(key), None))
+        .collect();
     for entry in &config.keys {
-        let result = if entry.key_id.starts_with("ssh-") {
-            import_ssh_key(&entry.key_id, &auth_sock)
+        let key_id = if entry.key_id.starts_with("ssh-") {
+            key_part(&entry.key_id)
         } else {
-            import_gpg_key(&entry.key_id, entry.reference.as_deref())
+            entry.key_id.clone()
+        };
+        keys.insert(key_id, entry.reference.as_deref());
+    }
+
+    for (key_id, reference) in keys {
+        let result = if key_id.starts_with("ssh-") {
+            import_ssh_key(&key_id, &auth_sock)
+        } else {
+            import_gpg_key(&key_id, reference)
         };
         if let Err(err) = result {
-            eprintln!("1Password: failed to import key {}: {err}", entry.key_id);
+            eprintln!("1Password: failed to import key {key_id}: {err}");
         }
     }
     Ok(())

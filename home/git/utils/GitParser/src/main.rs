@@ -4,6 +4,7 @@ use clap::{Parser, Subcommand};
 use GitConfig::GitInput;
 use std::{
     env, fs,
+    os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
     process::Command as Process,
 };
@@ -25,6 +26,7 @@ enum Command {
     },
     Keys {
         config: PathBuf,
+        git_json: PathBuf,
     },
 }
 
@@ -78,6 +80,9 @@ fn run(
     for (path, content) in rendered.directories.iter().chain(&rendered.key_files) {
         fs::write(path, content)?;
     }
+    for (path, _) in &rendered.key_files {
+        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
+    }
     fs::write(main_path, rendered.main)?;
     Ok(())
 }
@@ -87,6 +92,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Command::Git { json, main_conf, local_dir, ssh_config } => {
             run(&json, &main_conf, &local_dir, &ssh_config)
         }
-        Command::Keys { config } => keys::import(&config),
+        Command::Keys { config, git_json } => keys::import(&config, &load(&git_json)?),
     }
 }

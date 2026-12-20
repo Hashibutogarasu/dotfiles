@@ -1,5 +1,6 @@
 {
   "useGh": true,
+  "useSsh": true,
   "signing": {
     "commit": true,
     "format": "ssh"
