@@ -17,6 +17,8 @@ pub struct UserInput {
     pub ssh_command_args: Vec<String>,
     #[serde(default)]
     pub use_gh: bool,
+    #[serde(default)]
+    pub use_ssh: bool,
 }
 
 #[derive(Deserialize, Default)]
@@ -46,6 +48,8 @@ pub struct DirectoryInput {
 pub struct GitInput {
     #[serde(default, rename = "useGh")]
     pub use_gh: bool,
+    #[serde(default, rename = "useSsh")]
+    pub use_ssh: bool,
     #[serde(default, rename = "defaultUser")]
     pub default_user: Option<String>,
     #[serde(default)]
@@ -199,6 +203,14 @@ fn directory_conf_path(local_dir: &Path, index: usize) -> PathBuf {
 }
 
 impl GitInput {
+    pub fn ssh_keys(&self) -> impl Iterator<Item = &str> {
+        self.user
+            .values()
+            .filter(|user| self.use_ssh || user.use_ssh)
+            .filter_map(|user| user.signing_key.as_deref())
+            .filter(|key| is_ssh_key(key))
+    }
+
     fn lookup(&self, key: &str) -> Result<(&str, &UserInput), Box<dyn Error>> {
         self.user
             .get_key_value(key)

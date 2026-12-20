@@ -26,6 +26,7 @@ enum Command {
     },
     Keys {
         config: PathBuf,
+        git_json: PathBuf,
     },
 }
 
@@ -91,6 +92,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Command::Git { json, main_conf, local_dir, ssh_config } => {
             run(&json, &main_conf, &local_dir, &ssh_config)
         }
-        Command::Keys { config } => keys::import(&config),
+        Command::Keys { config, git_json } => keys::import(&config, &load(&git_json)?),
     }
 }

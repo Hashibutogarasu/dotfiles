@@ -56,7 +56,8 @@ commit signing, `format` selects the signature format), `user` (accounts keyed
 by an identifier that must not contain whitespace, each with `name` — the git
 user name — `email`, `signingKey` — a key ID, or an SSH public key such as
 `ssh-ed25519 AAAA...` that is passed to git as `key::<key>` — `sshCommandArgs`
-— an array of extra `ssh` arguments — and `useGh`), `defaultUser` (the account
+— an array of extra `ssh` arguments —, `useGh` and `useSsh`), `useSsh` (import
+the SSH `signingKey` of every account from 1Password), `defaultUser` (the account
 used globally; none is applied if omitted), `directories` (per-directory `user`,
 naming an account from `user`). Referencing an undefined account is an error.
 
@@ -64,7 +65,8 @@ naming an account from `user`). Referencing an undefined account is an error.
 key it is written to `~/.config/git/local.d/<user>.pub` and passed as
 `-i <file> -o IdentitiesOnly=yes`, followed by `sshCommandArgs`.
 
-Keys listed in `config/1Password.json` are imported on every switch. `keyId` is
+Keys listed in `config/1Password.json`, and the SSH `signingKey` of each
+`config/git.json` account with `useSsh` enabled, are imported on every switch. `keyId` is
 either a GPG key ID or an SSH public key such as `ssh-ed25519 AAAA...`.
 
 - GPG key ID: the 1Password item titled with that ID is used and its `private key`
