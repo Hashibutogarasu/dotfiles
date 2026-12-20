@@ -4,6 +4,7 @@ use clap::{Parser, Subcommand};
 use GitConfig::GitInput;
 use std::{
     env, fs,
+    os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
     process::Command as Process,
 };
@@ -77,6 +78,9 @@ fn run(
     }
     for (path, content) in rendered.directories.iter().chain(&rendered.key_files) {
         fs::write(path, content)?;
+    }
+    for (path, _) in &rendered.key_files {
+        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
     }
     fs::write(main_path, rendered.main)?;
     Ok(())
