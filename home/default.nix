@@ -14,6 +14,7 @@
     ./nixvim
     ./onepassword.nix
     ./ssh.nix
+    ./theme.nix
   ];
 
   programs.home-manager.enable = true;

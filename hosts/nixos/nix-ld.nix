@@ -38,22 +38,22 @@
     libjpeg
     libtiff
 
-    libX11
-    libXcomposite
-    libXcursor
-    libXdamage
-    libXext
-    libXfixes
+    libx11
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxfixes
     libXft
-    libXi
-    libXinerama
+    libxi
+    libxinerama
     libXmu
-    libXrandr
+    libxrandr
     libXrender
     libXScrnSaver
     libXt
     libXtst
-    libXxf86vm
+    libxxf86vm
     libxcb
     libxcb-cursor
     xcbutil
