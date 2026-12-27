@@ -49,17 +49,17 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1794456920,
-        "narHash": "sha256-EvmIgESmkinKhQrj3vG+tXEWPM9nUzbvV6EgVDjAXQs=",
-        "owner": "ghostty-org",
-        "repo": "ghostty",
-        "rev": "72ac7dced84e96a5d5214d005d59eadd10da27bb",
-        "type": "github"
+        "lastModified": 1798332345,
+        "narHash": "sha256-4GfWDmNtfVBRXUhPbpZEWTw924WezIUdzmojaBJjAEc=",
+        "ref": "refs/heads/main",
+        "rev": "277bf810a6c08c4e8460c2afd7d2d00ce92bfb6d",
+        "revCount": 19223,
+        "type": "git",
+        "url": "https://github.com/ghostty-org/ghostty"
       },
       "original": {
-        "owner": "ghostty-org",
-        "repo": "ghostty",
-        "type": "github"
+        "type": "git",
+        "url": "https://github.com/ghostty-org/ghostty"
       }
     },
     "home-manager": {
@@ -104,20 +104,59 @@
         "type": "github"
       }
     },
+    "kde-blur": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798364865,
+        "narHash": "sha256-A9ttgty/iq9hvHpAjYcqOZDgcKuTKYXWLjl80mKKDH0=",
+        "ref": "feat/plasma-6.8-support",
+        "rev": "c38e4c7c606dfcda017a9e8942c91cc267d7f94d",
+        "revCount": 445,
+        "type": "git",
+        "url": "https://github.com/Hashibutogarasu/kde-blur-nix"
+      },
+      "original": {
+        "ref": "feat/plasma-6.8-support",
+        "type": "git",
+        "url": "https://github.com/Hashibutogarasu/kde-blur-nix"
+      }
+    },
     "kwi": {
       "flake": false,
       "locked": {
-        "lastModified": 1794419214,
-        "narHash": "sha256-8UcTHz/vef+r8vNPQcpRy4vz+Kn/D/ZWC7GscubnpcI=",
-        "owner": "KDE",
-        "repo": "kwi",
-        "rev": "8f46921fabddc52c7cf3dae59987799a671f96b4",
-        "type": "github"
+        "lastModified": 1798393631,
+        "narHash": "sha256-Z/qhYCCs5tNQg8ru2g9iY8MQu1vHclyn3X40TXaka9Y=",
+        "ref": "refs/heads/master",
+        "rev": "b85491afbdec7c2367b29b18cabcf4416da1c795",
+        "revCount": 336,
+        "type": "git",
+        "url": "https://github.com/KDE/kwi"
       },
       "original": {
-        "owner": "KDE",
-        "repo": "kwi",
-        "type": "github"
+        "type": "git",
+        "url": "https://github.com/KDE/kwi"
+      }
+    },
+    "linux-wallpaperengine-kde": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798394662,
+        "narHash": "sha256-Bhxajkj483C+epW7H9y7YX1MK0W36yFuYXaAiL3T+Yc=",
+        "ref": "refs/heads/main",
+        "rev": "446ba0c66977000febfc2b692503bd1717e4a337",
+        "revCount": 779,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/Hashibutogarasu/linux-wallpaperengine-kde"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/Hashibutogarasu/linux-wallpaperengine-kde"
       }
     },
     "nixpkgs": {
@@ -177,7 +216,9 @@
       "inputs": {
         "ghostty": "ghostty",
         "home-manager": "home-manager_2",
+        "kde-blur": "kde-blur",
         "kwi": "kwi",
+        "linux-wallpaperengine-kde": "linux-wallpaperengine-kde",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim"
       }
@@ -231,11 +272,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790988737,
-        "narHash": "sha256-b55etI4Uxu+WHhYZXym3HPIz63ipO9lqwJLAphjqtTc=",
+        "lastModified": 1794399419,
+        "narHash": "sha256-KQWeEG3VbPvx7QKfRxL5zBfKBsnvqDOcL8eJFaSyU7M=",
         "owner": "mitchellh",
         "repo": "zig-overlay",
-        "rev": "dcffc7a25ed2cbbc7c1c3c448c312abf46ae6cb8",
+        "rev": "2a2e6c1d56de3dc40626c869df85388e7972b52a",
         "type": "github"
       },
       "original": {

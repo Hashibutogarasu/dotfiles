@@ -19,6 +19,7 @@
     scrcpy
     apksigner
     unrar-free
+    bottles
   ];
 
   programs.firefox.enable = true;

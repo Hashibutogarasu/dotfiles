@@ -9,11 +9,19 @@
     };
     nixvim.url = "github:nix-community/nixvim/7d41d2cb455a3f1426e36339832b032731ef7d8b";
     kwi = {
-      url = "github:KDE/kwi";
+      url = "git+https://github.com/KDE/kwi";
       flake = false;
     };
+    kde-blur = {
+      url = "git+https://github.com/Hashibutogarasu/kde-blur-nix?ref=feat/plasma-6.8-support";
+      flake = false;
+    };
+    linux-wallpaperengine-kde = {
+      url = "git+https://github.com/Hashibutogarasu/linux-wallpaperengine-kde?submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ghostty = {
-      url = "github:ghostty-org/ghostty";
+      url = "git+https://github.com/ghostty-org/ghostty";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -24,6 +32,8 @@
       home-manager,
       nixvim,
       kwi,
+      kde-blur,
+      linux-wallpaperengine-kde,
       ghostty,
       ...
     }:
@@ -64,7 +74,7 @@
               useUserPackages = true;
               backupFileExtension = "backup";
               sharedModules = [ nixvim.homeModules.nixvim ];
-              extraSpecialArgs = { inherit users; };
+              extraSpecialArgs = { inherit users kde-blur linux-wallpaperengine-kde; };
               users.${users.crow.name} = import ./home;
             };
           }
@@ -73,7 +83,14 @@
 
       homeConfigurations.${users.crow.name} = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
-        extraSpecialArgs = { inherit home-manager users; };
+        extraSpecialArgs = {
+          inherit
+            home-manager
+            users
+            kde-blur
+            linux-wallpaperengine-kde
+            ;
+        };
         modules = [
           nixvim.homeModules.nixvim
           ./home

@@ -14,6 +14,7 @@
     ./warp.nix
     ./dev.nix
     ./nix-ld.nix
+    ./shared_libraries.nix
     ../partition.nix
     ../1Password.nix
   ];

@@ -20,7 +20,7 @@ in
     unzip
     usbutils
     lm_sensors
-    nvtopPackages.nvidia
+    nvtop
   ];
 
   programs.gpg.enable = true;
