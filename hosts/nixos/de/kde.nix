@@ -33,6 +33,8 @@ in
 
   services.desktopManager.plasma6.enable = true;
 
+  programs.kde-pim.enable = false;
+
   environment.etc."xdg/kdeglobals".text = ''
     [General]
     ColorScheme=BreezeDark
@@ -48,12 +50,40 @@ in
     LookAndFeelPackage=org.kde.breezedark.desktop
   '';
 
+  environment.etc."xdg/autostart/org.kde.discover.notifier.desktop".text = ''
+    [Desktop Entry]
+    Hidden=true
+  '';
+
+  environment.etc."xdg/discoverrc".text = ''
+    [Software]
+    UseUnattendedUpdates=false
+  '';
+
   environment.etc."xdg/konsolerc".text = ''
     [Desktop Entry]
     DefaultProfile=Noto.profile
   '';
 
   environment.systemPackages = [
+    (pkgs.writeShellScriptBin "restart-shell" ''
+      pid=$(pgrep -x plasmashell || true)
+      if [ -n "$pid" ]; then
+        kquitapp6 plasmashell
+        tail --pid="$pid" -f /dev/null
+      fi
+      setsid plasmashell >/dev/null 2>&1 &
+    '')
+
+    (pkgs.writeShellScriptBin "reset-shell" ''
+      pid=$(pgrep -x plasmashell || true)
+      if [ -n "$pid" ]; then
+        kquitapp6 plasmashell
+        tail --pid="$pid" -f /dev/null
+      fi
+      rm -f "''${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
+      setsid plasmashell >/dev/null 2>&1 &
+    '')
     (pkgs.runCommand "konsole-noto-profile" { } ''
       mkdir -p $out/share/konsole
       cat > $out/share/konsole/Noto.profile <<'EOF'
