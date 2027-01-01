@@ -9,7 +9,25 @@
       fcitx5-mozc
       fcitx5-gtk
     ];
+    fcitx5.settings.inputMethod = {
+      "Groups/0" = {
+        Name = "Default";
+        "Default Layout" = "us";
+        DefaultIM = "mozc";
+      };
+      "Groups/0/Items/0".Name = "keyboard-us";
+      "Groups/0/Items/1".Name = "mozc";
+      GroupOrder."0" = "Default";
+    };
   };
+
+  rikka.settings."rikka.ime".sources = [
+    { layout = "us"; }
+    {
+      layout = "us";
+      engine = "mozc";
+    }
+  ];
 
   systemd.user.units."app-org.fcitx.Fcitx5@autostart.service".enable = false;
 
