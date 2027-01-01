@@ -1,6 +1,13 @@
 {
   description = "NixOS and Home Manager configuration";
 
+  nixConfig = {
+    extra-substituters = [ "https://rikka.cachix.org" ];
+    extra-trusted-public-keys = [
+      "rikka.cachix.org-1:2xcLHbndKr7Wgm8QhuEwRiZ6mmsfVmbPF0j+dpM22ys="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81";
     home-manager = {
