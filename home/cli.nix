@@ -16,6 +16,7 @@ in
     gh
     (lib.hiPrio ghWrapper)
     just
+    yt-dlp
     screenfetch
     unzip
     usbutils

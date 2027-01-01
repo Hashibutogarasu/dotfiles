@@ -1,22 +1,24 @@
 { lib, pkgs, ... }:
 
 let
-  apps = [
-    "dolphin"
-    "konsole"
-    "kate"
-    "kwrite"
-    "okular"
-    "gwenview"
-    "ark"
-    "spectacle"
-    "kcalc"
-    "systemsettings"
-    "kinfocenter"
-    "plasma-systemmonitor"
-    "elisa"
-    "khelpcenter"
+  hiddenApps = [
+    "org.kde.kinfocenter"
+    "org.kde.kmenuedit"
+    "org.kde.kwalletmanager"
+    "org.kde.plasma-systemmonitor"
+    "org.kde.plasma.emojier"
   ];
+
+  hideApp =
+    id:
+    lib.hiPrio (
+      pkgs.writeTextDir "share/applications/${id}.desktop" ''
+        [Desktop Entry]
+        Type=Application
+        Name=${id}
+        NoDisplay=true
+      ''
+    );
 in
 {
   imports = [ ../../applications/kwi.nix ];
@@ -25,7 +27,7 @@ in
     (final: prev: {
       kdePackages =
         prev.kdePackages
-        // lib.genAttrs (builtins.filter (name: prev.kdePackages ? ${name}) apps) (
+        // lib.genAttrs [ "dolphin" "spectacle" "systemsettings" ] (
           name: import ./only-show-in.nix { pkgs = prev; } "KDE" prev.kdePackages.${name}
         );
     })
@@ -33,7 +35,22 @@ in
 
   services.desktopManager.plasma6.enable = true;
 
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    ark
+    discover
+    elisa
+    gwenview
+    kate
+    khelpcenter
+    konsole
+    okular
+    qrca
+  ];
+
   programs.kde-pim.enable = false;
+
+  xdg.portal.configPackages = [ pkgs.kdePackages.plasma-workspace ];
+  xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
 
   environment.etc."xdg/kdeglobals".text = ''
     [General]
@@ -50,22 +67,7 @@ in
     LookAndFeelPackage=org.kde.breezedark.desktop
   '';
 
-  environment.etc."xdg/autostart/org.kde.discover.notifier.desktop".text = ''
-    [Desktop Entry]
-    Hidden=true
-  '';
-
-  environment.etc."xdg/discoverrc".text = ''
-    [Software]
-    UseUnattendedUpdates=false
-  '';
-
-  environment.etc."xdg/konsolerc".text = ''
-    [Desktop Entry]
-    DefaultProfile=Noto.profile
-  '';
-
-  environment.systemPackages = [
+  environment.systemPackages = map hideApp hiddenApps ++ [
     (pkgs.writeShellScriptBin "restart-shell" ''
       pid=$(pgrep -x plasmashell || true)
       if [ -n "$pid" ]; then
@@ -83,17 +85,6 @@ in
       fi
       rm -f "''${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
       setsid plasmashell >/dev/null 2>&1 &
-    '')
-    (pkgs.runCommand "konsole-noto-profile" { } ''
-      mkdir -p $out/share/konsole
-      cat > $out/share/konsole/Noto.profile <<'EOF'
-      [Appearance]
-      Font=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-
-      [General]
-      Name=Noto
-      Parent=FALLBACK/
-      EOF
     '')
   ];
 }

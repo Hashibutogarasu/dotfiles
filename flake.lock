@@ -49,11 +49,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1798332345,
-        "narHash": "sha256-4GfWDmNtfVBRXUhPbpZEWTw924WezIUdzmojaBJjAEc=",
+        "lastModified": 1798450750,
+        "narHash": "sha256-MTr0QbeStcHyQpsYUOXmWmu9pFdoUdxvDCUx43Md67c=",
         "ref": "refs/heads/main",
-        "rev": "277bf810a6c08c4e8460c2afd7d2d00ce92bfb6d",
-        "revCount": 19223,
+        "rev": "bd736a58a0c0e8218f91a0fc33be3dd91f330b85",
+        "revCount": 19229,
         "type": "git",
         "url": "https://github.com/ghostty-org/ghostty"
       },
@@ -124,39 +124,17 @@
     "kwi": {
       "flake": false,
       "locked": {
-        "lastModified": 1798393631,
-        "narHash": "sha256-Z/qhYCCs5tNQg8ru2g9iY8MQu1vHclyn3X40TXaka9Y=",
+        "lastModified": 1798425421,
+        "narHash": "sha256-CYDc9BichG66DJ/i+QiE30AAL4asZygf0wJnMWkky7E=",
         "ref": "refs/heads/master",
-        "rev": "b85491afbdec7c2367b29b18cabcf4416da1c795",
-        "revCount": 336,
+        "rev": "31497affd6800b4f437e8b1064b8a1a07ec4b5d0",
+        "revCount": 355,
         "type": "git",
         "url": "https://github.com/KDE/kwi"
       },
       "original": {
         "type": "git",
         "url": "https://github.com/KDE/kwi"
-      }
-    },
-    "linux-wallpaperengine-kde": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798394662,
-        "narHash": "sha256-Bhxajkj483C+epW7H9y7YX1MK0W36yFuYXaAiL3T+Yc=",
-        "ref": "refs/heads/main",
-        "rev": "446ba0c66977000febfc2b692503bd1717e4a337",
-        "revCount": 779,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/Hashibutogarasu/linux-wallpaperengine-kde"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/Hashibutogarasu/linux-wallpaperengine-kde"
       }
     },
     "nixpkgs": {
@@ -191,6 +169,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -212,15 +206,55 @@
         "type": "github"
       }
     },
+    "rikka": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3",
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1798787714,
+        "narHash": "sha256-oNhuqUPzVJLqMN8l5KTYjD66gKaUk1zbcD9xqDML2zw=",
+        "ref": "refs/heads/main",
+        "rev": "493cfef80ef90607ce63737c1224afacf973d353",
+        "revCount": 1236,
+        "type": "git",
+        "url": "https://github.com/project-rikka/rikka"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/project-rikka/rikka"
+      }
+    },
     "root": {
       "inputs": {
         "ghostty": "ghostty",
         "home-manager": "home-manager_2",
         "kde-blur": "kde-blur",
         "kwi": "kwi",
-        "linux-wallpaperengine-kde": "linux-wallpaperengine-kde",
         "nixpkgs": "nixpkgs",
-        "nixvim": "nixvim"
+        "nixvim": "nixvim",
+        "rikka": "rikka"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "rikka",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798450514,
+        "narHash": "sha256-ZrSXWbTothl+/j00NPIgtsMDZQpQ/SBO/QmHQ6HZhFI=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "59def1d7dacad833286281f8bfa4c8da6a549088",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "systems": {
