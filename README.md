@@ -8,7 +8,8 @@ dotfiles/
 ├── hosts/nixos/       # NixOS system configuration
 │   ├── core.nix       # boot / locale / user / nix settings
 │   ├── graphics.nix   # NVIDIA Prime + msi-ec + fw-fanctrl
-│   ├── desktop.nix    # X11 / sddm / Plasma6 / fcitx5-mozc
+│   ├── desktop.nix    # X11 / fcitx5-mozc
+│   ├── de.nix         # desktop environments: sddm / Plasma6 / Rikka (de/)
 │   ├── fonts.nix      # Noto CJK and friends
 │   ├── apps.nix       # steam / OBS / coolercontrol / git / nh
 │   ├── services.nix   # openssh / fprintd / flatpak / pipewire / CUPS

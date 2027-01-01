@@ -1,10 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-    ./de/sddm.nix
-    ./de/manager.nix
-  ];
+  imports = [ ./de.nix ];
 
   services.xserver = {
     enable = true;
